@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222949-B380-EqualQuasisymmetricPowerSumCoefficientsImplySymmetry",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1af0d3ed4f701b87f62a1ed421528c07550e637cc45bfcff0f72a7f19cc79928",
+      "source": {
+        "revision": "16e9a82ab1cfa8f3450711ae289cda6be0a8617a",
+        "path": "README.md",
+        "sha256": "62b55082a829e0686c543276308b87d5b5c1242abb06dc4d8f0a56736d19057c",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Page 611, Section Five, subsection Two, the unnumbered question immediately after Equation Eleven.",
+        "prior_credit": "Aval, Djenabou, and McNamara posed the converse and deduced the forward implication from Equation Eleven. They use the two unnormalized power-sum bases studied by Ballantine, Daugherty, Hicks, Mason, and Niese."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $f\\in\\operatorname{QSym}_{\\mathbb{Q}}$ be an arbitrary quasisymmetric function. Expand it in the unnormalized power-sum bases, with $\\psi_\\alpha$ of type I and $\\phi_\\alpha$ of type II, so that\n$$\nf=\\sum_\\alpha a_\\alpha\\psi_\\alpha=\\sum_\\alpha b_\\alpha\\phi_\\alpha.\n$$\nIf $a_\\alpha=b_\\alpha$ for every composition $\\alpha$, must $f$ be invariant under every finite permutation of the variables?",
+          "title": "Equal quasisymmetric power-sum coefficients and symmetry",
+          "value": "This question asks whether two basis expansions of a quasisymmetric function can detect its symmetry by comparing their coefficients at each composition."
+        },
+        "zh": {
+          "statement": "任取拟对称函数 $f\\in\\operatorname{QSym}_{\\mathbb{Q}}$。分别将它在未归一化的 I 型幂和基 $\\psi_\\alpha$ 和 II 型幂和基 $\\phi_\\alpha$ 中展开，得到\n$$\nf=\\sum_\\alpha a_\\alpha\\psi_\\alpha=\\sum_\\alpha b_\\alpha\\phi_\\alpha.\n$$\n若对每个整数合成 $\\alpha$ 都有 $a_\\alpha=b_\\alpha$，则 $f$ 是否在任意只移动有限个变量的置换下不变？",
+          "title": "两类拟对称幂和基下系数相同是否蕴含对称性",
+          "value": "此题考察逐一比较同一个拟对称函数在两套幂和基下的展开系数，能否判定该函数的对称性。"
+        }
+      }
+    }
+  }
 }
