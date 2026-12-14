@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f\\in\\operatorname{QSym}_{\\mathbb{Q}}$ be an arbitrary quasisymmetric function.",
+      "id": "rational-graded-domain",
+      "lean_fragment": "∀ coefficients : List ℕ →₀ ℚ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a composition $\\alpha=(\\alpha_1,\\ldots,\\alpha_\\ell)$, its parts are positive integers",
+      "id": "positive-composition-support",
+      "lean_fragment": "(∀ alpha ∈ coefficients.support, ∀ part ∈ alpha, 0 < part) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\beta\\succeq\\alpha$ when $\\beta$ is obtained by summing consecutive nonempty blocks $B_1,\\ldots,B_{\\ell(\\beta)}$ of $\\alpha$. These blocks are uniquely determined by $\\alpha$ and $\\beta$.",
+      "id": "contiguous-coarsenings",
+      "lean_fragment": "alpha.foldr (fun part tailCuts =>\n      tailCuts.flatMap (fun cut =>\n        match cut with\n        | [] => [[[part]]]\n        | block :: rest => [[part] :: block :: rest, (part :: block) :: rest]))\n      ([[]] : List (List (List ℕ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi(B)=\\prod_{j=1}^{r}(b_1+\\cdots+b_j)",
+      "id": "type-one-prefix-products",
+      "lean_fragment": "let typeOneFactor : List ℕ → ℕ := fun block =>\n    (block.foldl (fun (acc : ℕ × ℕ) part =>\n      let next := acc.1 + part\n      (next, acc.2 * next)) (0, 1)).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{sp}(B)=r!\\prod_{j=1}^{r} b_j.",
+      "id": "type-two-factorial-products",
+      "lean_fragment": "let typeTwoFactor : List ℕ → ℕ := fun block =>\n    Nat.factorial block.length * block.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\psi_\\alpha=\\sum_{\\beta\\succeq\\alpha}\\frac{M_\\beta}{\\prod_{i=1}^{\\ell(\\beta)}\\pi(B_i)},\\qquad\n\\phi_\\alpha=\\sum_{\\beta\\succeq\\alpha}\\frac{M_\\beta}{\\prod_{i=1}^{\\ell(\\beta)}\\operatorname{sp}(B_i)}.",
+      "id": "unnormalized-basis-entries",
+      "lean_fragment": "((cuts alpha).map (fun cut =>\n        if cut.map List.sum = beta then\n          (1 : ℚ) / ((cut.map factor).prod : ℚ)\n        else 0)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty composition indexes the constant $1$, with the empty product equal to $1$.",
+      "id": "empty-composition",
+      "lean_fragment": "([[]] : List (List (List ℕ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $a_\\alpha=b_\\alpha$ for every composition $\\alpha$",
+      "id": "shared-basis-coordinates",
+      "lean_fragment": "coefficients.sum (fun alpha value => value * basisEntry factor alpha beta)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f=\\sum_\\alpha a_\\alpha\\psi_\\alpha=\\sum_\\alpha b_\\alpha\\phi_\\alpha.",
+      "id": "equality-of-the-two-expansions",
+      "lean_fragment": "(∀ beta : List ℕ,\n      monomialCoefficient typeOneFactor coefficients beta =\n        monomialCoefficient typeTwoFactor coefficients beta) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a quasisymmetric function, symmetry is equivalent to equality of its monomial basis coefficients at any two compositions that are rearrangements of one another.",
+      "id": "finite-variable-permutation-invariance",
+      "lean_fragment": "∀ beta gamma : List ℕ, List.Perm beta gamma →\n      monomialCoefficient typeOneFactor coefficients beta =\n        monomialCoefficient typeOneFactor coefficients gamma",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16e9a82ab1cfa8f3450711ae289cda6be0a8617a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement uses one finitely supported table of rational coordinates to compute both power-sum expansions in the monomial basis. It asks whether equality of the resulting functions forces the monomial coefficients to agree at every pair of rearranged compositions.",
+      "credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara posed the converse and deduced the forward implication from Equation Eleven. Their basis notation and the cited symmetric power-sum expansion come from work by Cristina Ballantine, Zajj Daugherty, Angela Hicks, Sarah Mason, and Elizabeth Niese.",
+      "motivation": "The paper studies quasisymmetric power sums in connection with poset enumerators. Symmetric functions have the same coordinates in the two unnormalized power-sum bases. The authors ask whether agreement of those coordinates detects symmetry.",
+      "statement": "Let $f\\in\\operatorname{QSym}_{\\mathbb{Q}}$ be an arbitrary quasisymmetric function. Expand it in the unnormalized power-sum bases, with $\\psi_\\alpha$ of type I and $\\phi_\\alpha$ of type II, so that\n$$\nf=\\sum_\\alpha a_\\alpha\\psi_\\alpha=\\sum_\\alpha b_\\alpha\\phi_\\alpha.\n$$\nIf $a_\\alpha=b_\\alpha$ for every composition $\\alpha$, must $f$ be invariant under every finite permutation of the variables?",
+      "title": "Equal quasisymmetric power-sum coefficients and symmetry"
+    },
+    "zh": {
+      "contribution": "Lean 命题用一张有限支撑的有理数坐标表，把两套幂和展开都写成单项式基系数。它询问两个展开相等是否蕴含任意一对互为重排的整数合成具有相同的单项式基系数。",
+      "credit": "Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 提出逆向问题，并从式十一推出正向结论。论文采用 Cristina Ballantine、Zajj Daugherty、Angela Hicks、Sarah Mason 和 Elizabeth Niese 的幂和基记号及其对称幂和展开。",
+      "motivation": "论文在研究偏序枚举函数时考察拟对称幂和基。对称函数在两套未归一化幂和基中的系数逐项相同。作者追问这种一致性能否刻画对称性。",
+      "statement": "任取拟对称函数 $f\\in\\operatorname{QSym}_{\\mathbb{Q}}$。分别将它在未归一化的 I 型幂和基 $\\psi_\\alpha$ 和 II 型幂和基 $\\phi_\\alpha$ 中展开，得到\n$$\nf=\\sum_\\alpha a_\\alpha\\psi_\\alpha=\\sum_\\alpha b_\\alpha\\phi_\\alpha.\n$$\n若对每个整数合成 $\\alpha$ 都有 $a_\\alpha=b_\\alpha$，则 $f$ 是否在任意只移动有限个变量的置换下不变？",
+      "title": "两类拟对称幂和基下系数相同是否蕴含对称性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222949-B380-EqualQuasisymmetricPowerSumCoefficientsImplySymmetry",
+  "review_scope": {
+    "boundary_cases": "空合成贡献常数一。任一单部合成的两种基展开相同。所有正部的分块分母为正，任一含零下标的读出为零，重排保持这种消失。零函数和非零常数均满足前提。",
+    "correspondence": {
+      "conclusion": "原题要求共同函数在每个有限变量置换下不变。Target 对每对互为重排的合成断言其单项式基系数相等，后者与变量置换不变性等价。",
+      "correspondence": "从题面的函数取得共同坐标表，便满足 Target 的两种单项式读出相等前提。从满足 Target 前提的一张表取两个展开的共同值，便恢复题面的函数及其成对相等的唯一坐标。使用 I 型读出检验结论可读到同一共同函数。",
+      "definitions": "第 601 页第 2.3 节定义合成下标的单项式拟对称函数。第 611 页指定 I 型 ψ 和 II 型 ϕ 的未归一化约定，并引参考文献五。README 写出两套基的连续块粗化展开、两种块因子、空合成和对称性的单项式判据。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=8 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18",
+      "hypotheses": "任取分次有理拟对称函数，假设两套基的有理坐标在每个合成处相同。Target 全称量化一张合法的共同坐标表，并逐个单项式下标检验这张表在两基下的展开相同。",
+      "reviewer": "site-review-xT3FN34Qkix5ssjA05VdDEHe1p9GTAFYHCf7j24Uhtg",
+      "scope": "这是第 5.2 节对任意拟对称函数的独立问题。式（11）与其后的正向推论归原论文与所引基论文。第 5.4 节 Question 5.5 属于树的取向多重集，固定档案中的 AvalOrientationMultiset.result 对应该题。本席审查限于本题的冻结源与命题。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20",
+      "source_statement": "2023 年期刊原文第 611 页，PDF 第 18 页，第 5.2 节式（11）后的未编号问题。Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 先由式（11）说明对称函数的两个未归一化幂和展开系数逐项相等，随后问 “We offer the following question: is the converse true? In other words, does the coefficients being equal give a characterization of symmetric functions?” https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数列表、有限支撑有理函数、有理数运算和 List.Perm。数学对应依赖两套未归一化基的单项式展开、分块唯一性和单项式系数对置换的响应。",
+    "domains": "有理数上的分次拟对称环。合成是由正自然数组成的有限列表，包含空列表。有限支撑坐标涵盖所有次数与有限多个次数的和。读出取全体自然数列表，含零的非合成下标自动为零。",
+    "nonvacuity": "共同坐标在 [1,2] 及 [2,1] 各取一得到同一个非零的三次对称函数，实际检验不同下标的重排。只在 [1,2] 取一时，粗化到 [3] 的两个读出为 1/3 与 1/4，前提具有实质限制。",
+    "preparer": "site-publication-16e9a82ab1cfa8f3450711ae289cda6be0a8617a",
+    "reviewer": "site-review-xT3FN34Qkix5ssjA05VdDEHe1p9GTAFYHCf7j24Uhtg",
+    "source_sha256": "62b55082a829e0686c543276308b87d5b5c1242abb06dc4d8f0a56736d19057c",
+    "target_digest": "1af0d3ed4f701b87f62a1ed421528c07550e637cc45bfcff0f72a7f19cc79928"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "Page 611, Section Five, subsection Two, the unnumbered question immediately after Equation Eleven.",
+    "path": "README.md",
+    "prior_credit": "Aval, Djenabou, and McNamara posed the converse and deduced the forward implication from Equation Eleven. They use the two unnormalized power-sum bases studied by Ballantine, Daugherty, Hicks, Mason, and Niese.",
+    "revision": "16e9a82ab1cfa8f3450711ae289cda6be0a8617a",
+    "sha256": "62b55082a829e0686c543276308b87d5b5c1242abb06dc4d8f0a56736d19057c"
+  },
+  "source_digest": "62b55082a829e0686c543276308b87d5b5c1242abb06dc4d8f0a56736d19057c",
+  "sources": {
+    "README.md": {
+      "sha256": "62b55082a829e0686c543276308b87d5b5c1242abb06dc4d8f0a56736d19057c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cuts : List ℕ → List (List (List ℕ)) := fun alpha =>\n    alpha.foldr (fun part tailCuts =>\n      tailCuts.flatMap (fun cut =>\n        match cut with\n        | [] => [[[part]]]\n        | block :: rest => [[part] :: block :: rest, (part :: block) :: rest]))\n      ([[]] : List (List (List ℕ)))\n  let typeOneFactor : List ℕ → ℕ := fun block =>\n    (block.foldl (fun (acc : ℕ × ℕ) part =>\n      let next := acc.1 + part\n      (next, acc.2 * next)) (0, 1)).2\n  let typeTwoFactor : List ℕ → ℕ := fun block =>\n    Nat.factorial block.length * block.prod\n  let basisEntry : (List ℕ → ℕ) → List ℕ → List ℕ → ℚ :=\n    fun factor alpha beta =>\n      ((cuts alpha).map (fun cut =>\n        if cut.map List.sum = beta then\n          (1 : ℚ) / ((cut.map factor).prod : ℚ)\n        else 0)).sum\n  let monomialCoefficient : (List ℕ → ℕ) → (List ℕ →₀ ℚ) → List ℕ → ℚ :=\n    fun factor coefficients beta =>\n      coefficients.sum (fun alpha value => value * basisEntry factor alpha beta)\n  ∀ coefficients : List ℕ →₀ ℚ,\n    (∀ alpha ∈ coefficients.support, ∀ part ∈ alpha, 0 < part) →\n    (∀ beta : List ℕ,\n      monomialCoefficient typeOneFactor coefficients beta =\n        monomialCoefficient typeTwoFactor coefficients beta) →\n    ∀ beta gamma : List ℕ, List.Perm beta gamma →\n      monomialCoefficient typeOneFactor coefficients beta =\n        monomialCoefficient typeOneFactor coefficients gamma\n",
+    "state": "preparing",
+    "target_digest": "1af0d3ed4f701b87f62a1ed421528c07550e637cc45bfcff0f72a7f19cc79928"
+  },
+  "target_id": "proposition"
+}

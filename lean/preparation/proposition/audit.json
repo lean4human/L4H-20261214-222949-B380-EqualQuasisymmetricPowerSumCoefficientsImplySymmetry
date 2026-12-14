@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "包括零函数、次数零的常数、任意次数以及有限多个不同次数的和。总次数无上界。",
+      "clause": "rational-graded-domain",
+      "conclusion": "基坐标相等和变量置换不变性都在乘以 d 后保持，且可除以 d 返回。因此对整数系数函数的断言与分次有理数版本等价。每个变换保持权重，故按每个齐次次数理解时也等价。即使采用按次数完备的读法，反例也必有一个齐次反例。",
+      "definitions": "分次拟对称环是各齐次空间的直和，每个次数只有有限多个合成。取一套幂和基，在每个齐次空间展开并合并有限多个次数，就得到一个有限支撑表。",
+      "dependencies": "使用有理标量扩张、分次直和的有限支撑性质及两套有理基的唯一坐标。",
+      "hypotheses": "原文第 601 页在整数形式幂级数中介绍 QSym，第 611 页按未归一化幂和基读取系数，运算在有理标量扩张中解释。对任意有理系数的分次 f，可清除有限个单项式基系数的分母，得到整数系数的 df，其中 d 是正整数。",
+      "nonvacuity": "系数表可分别支撑于空列表和 [2]，从而表示常数及二次函数。也可把二者放在同一张表中。",
+      "quantifiers": "外层全称量化所有由自然数列表到有理数的有限支撑系数表。正部条件成立时，这些表恰好遍历任一套基的全部合法坐标。",
+      "scope_and_credit": "README 第 5、17 行和 Target 第 26 至 27 行。QSym 和单项式基见原文第 601 页，任意 f 的提问见第 611 页。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=8 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空列表没有任何违反正性的部。任何含有零的列表均只能取零系数。",
+      "clause": "positive-composition-support",
+      "conclusion": "每张有限支撑的合成坐标表都满足这一条件且可恢复，每张满足条件的表也都只在合成上具有非零值。此限制精确实现下标类型。",
+      "definitions": "正部列表逐项给出整数合成。有效系数表在任何含零列表上的系数均为零，因而可沿嵌入把真正的合成坐标零延拓为自然数列表坐标。",
+      "dependencies": "使用有限支撑函数的支撑成员判据、列表成员关系与自然数严格次序。",
+      "hypotheses": "未归一化展开式的下标是合成。正部还保证每个实际切出的非空块总和、前缀和以及乘积的相关因子为正。",
+      "nonvacuity": "在 [2,1,2] 取一个非零坐标符合正部条件，重复部也可出现。",
+      "quantifiers": "对系数表支撑中的每个 α，再对 α 中每一项 part 要求正性。支撑由各非零系数的下标构成。",
+      "scope_and_credit": "README 第 17 行和 Target 第 27 行。合成及其单项式基指标见原文第 601 页。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空 α 只有空分块，单部 α 只有一个单元块。逐部切开产生 β=α，合成整体为一块产生 β=[sum α]。",
+      "clause": "contiguous-coarsenings",
+      "conclusion": "对 α 的长度归纳。任一非空列表的分块删去首部后给出唯一尾分块，分支由原首块是否为单元块确定。于是代码穷尽且无重复地列出所有切法，并且每个合法 β 的匹配切法至多一个。",
+      "definitions": "对空尾列表有唯一的空分块。对非空尾列表的每个分块，加入当前首部时有两个互斥选择，开一个首部单独组成的新块，或把首部放入尾列表已有的首块。",
+      "dependencies": "依赖右折叠、列表拼接映射及正部的前缀和严格递增性。",
+      "hypotheses": "α 的部均为正数，所以其前缀和严格递增。β 的各个内部前缀和若能在 α 的前缀和中出现，就唯一指定各切点。",
+      "nonvacuity": "[1,2,1] 可产生 [1,2,1]、[1,3]、[3,1]、[4]，四个值对应四种切法。",
+      "quantifiers": "对每个合法 α 枚举其全部按次序的连续非空分块，再按每个块的和得到候选 β。",
+      "scope_and_credit": "README 第 21 行和 Target 第 4 至 10 行。分块用于参考文献五的两套幂和基的单项式展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单元块 [u] 给出 u。空块折叠形式上返回一，分块枚举只在空 α 处使用空块列。",
+      "clause": "type-one-prefix-products",
+      "conclusion": "对读取的部数归纳，折叠第二分量恰为所需的前缀和之积。读取后的次序与原块一致，保留 I 型因子的顺序依赖。",
+      "definitions": "左折叠的状态由当前前缀和及已读取前缀和之积组成。初值为零与一，每读一部便将该部加进前缀和，然后把新前缀和乘进积。",
+      "dependencies": "自然数加法、乘法、列表左折叠及其状态不变量。",
+      "hypotheses": "合法分块内各部为正，故每个被乘的前缀和都为正。",
+      "nonvacuity": "[1,2] 的因子为 3，[2,1] 的因子为 6，故次序确实进入 I 型读法。",
+      "quantifiers": "对每个连续块 B 依次读取从第一个部到最后一个部的每个非空前缀。",
+      "scope_and_credit": "README 第 23 行和 Target 第 11 至 14 行。I 型基采用 Aval、Djenabou 和 McNamara 在第 611 页引入的未归一化记号，基变换归参考文献五。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单元块 [u] 的 II 型因子为 u。形式上的空块因子为一，空合成直接经空块列贡献一。",
+      "clause": "type-two-factorial-products",
+      "conclusion": "该乘积就是 II 型分块因子。对单块内部各部的重排，块长度和部的积均保持，因此该块的 II 型因子保持。",
+      "definitions": "block.length 给出 r，block.prod 给出 b₁⋯bᵣ。阶乘和部的乘积都在自然数中计算。",
+      "dependencies": "使用自然数阶乘、列表长度与列表乘积。",
+      "hypotheses": "每块各部为正，阶乘也为正，因此其积可作有理分母。",
+      "nonvacuity": "[1,2] 和 [2,1] 的因子均为 4。对 [1,1,2]，阶乘因子为 6，总因子为 12，保留全部重复部的重数。",
+      "quantifiers": "对每个连续块 B 取其全部部的积，并乘以该块自身长度的阶乘。",
+      "scope_and_credit": "README 第 24 行和 Target 第 15 至 16 行。II 型未归一化记号见原文第 611 页，基变换归参考文献五。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每种读法在 β=α 时给出相同的非零对角项。β 与 α 的总次数不同，或 β 含零时，匹配不到任何合法分块，矩阵元为零。",
+      "clause": "unnormalized-basis-entries",
+      "conclusion": "求和矩阵元就是基元素在 Mβ 上的系数，非粗化处为零。两个矩阵均保持总次数，并在每个次数按合成长度排序时为三角矩阵。对角线对应单元块分割，值为各部乘积的倒数，两套矩阵都可逆。这也验证了有限有理坐标的存在性与唯一性。",
+      "definitions": "每个分块先取各块和，所得列表等于 β 时，取各块因子乘积的有理倒数。两个读法分别代入前缀和连乘因子和阶乘乘部积因子。",
+      "dependencies": "切分唯一性、两类块因子、从自然数到有理数的转换与有理除法。归一化关系与原文式（11）中两边共同乘 zλ 的写法一致。",
+      "hypotheses": "正部使实际分母为正。若 β 可由 α 粗化，唯一切法给出唯一非零项。固定 README 使用未归一化基，即把通常记为 Ψα、Φα 的归一化基各除以相同的 z_{λ}，其中 λ 是 α 的降序重排。",
+      "nonvacuity": "α=[1,2] 时，β=[1,2] 的两种矩阵元均为 1/2，β=[3] 的 I 型为 1/3，II 型为 1/4。",
+      "quantifiers": "对每个合成 α 和每个候选下标 β，分别沿 I 型与 II 型因子读出一个有理矩阵元。",
+      "scope_and_credit": "README 第 26 至 30 行和 Target 第 17 至 22 行。第 611 页用小写 ψ、ϕ 并引 Ballantine 等人的参考文献五，第 613 页给出完整书目。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零函数相应的系数表为空支撑。常数 c 则于空 α 取 c，包含 c=0 的情形。空 β 的任何重排仍为空。",
+      "clause": "empty-composition",
+      "conclusion": "空 α 对空 β 的两种矩阵元都是一，对非空 β 都为零。非空 α 对空 β 的两种矩阵元都为零，因而两种展开在空 β 上各自返回同一个常数坐标。",
+      "definitions": "空 α 的折叠结果是恰含一个空分块的列表。空分块的块和列表为空，各块因子的空积为一。",
+      "dependencies": "右折叠初值、空列表的映射与乘积，以及单项式基的次数零约定。",
+      "hypotheses": "空 α 自动满足支撑上的部正性。有部的合法 α 每次分块后至少有一块。",
+      "nonvacuity": "在空 α 上取坐标 2 时，两种展开都得到常数 2 并满足结论。",
+      "quantifiers": "在任意系数表中允许空 α 作下标，任意 β 的量词也包含空列表。",
+      "scope_and_credit": "README 第 31 行和 Target 第 10、19 至 22、26 至 31 行。空合成是登记中明确写出的次数零约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "未出现于支撑中的坐标在两种求和中同为零。权重可分开比较，不同次数的项不会在同一 Mβ 上混合。",
+      "clause": "shared-basis-coordinates",
+      "conclusion": "若某个 f 的原文假设成立，取其共同坐标表 c，有 SⅠ(c)=SⅡ(c)=f。反过来，只要某张 c 的两个像相等，令 f 为共同值，基坐标的唯一性给出对每个 α 都有 aα=bα=cα。",
+      "definitions": "以同一个 c 分别形成 SⅠ(c)=Σα cα ψα 和 SⅡ(c)=Σα cα ϕα。将任一式的每一项按 Mβ 展开再相加，就得到此代码中的有理系数加权和。",
+      "dependencies": "有限支撑线性求和、两套基在有理数上的唯一性及单项式坐标提取。",
+      "hypotheses": "每种幂和基的坐标都唯一，有限支撑求和可对各 Mβ 选取系数。",
+      "nonvacuity": "在 [1,2] 与 [2,1] 都取坐标 1，其余取零，两式都等于 (M[1,2]+M[2,1]+M[3])/2。",
+      "quantifiers": "原文对每个 f 逐一比较两个展开中的每个 α。只要所有对应坐标都相同，就得到唯一一张共同表 c。",
+      "scope_and_credit": "README 第 5 至 9 行和 Target 第 23 至 30 行。逐合成比较是原文第 611 页逆向问题的前提。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "β 为空时只比较常数项。β 的次数超出 c 支撑出现的次数时，两边都为零。",
+      "clause": "equality-of-the-two-expansions",
+      "conclusion": "此蕴含前提与两个 c 展开表示同一个 f 等价。配合共同坐标的双向构造，任意原题实例都产生一个 Lean 实例，满足前提的每个 Lean 实例也都产生一个原题实例。",
+      "definitions": "两个有理数分别是 SⅠ(c) 与 SⅡ(c) 的 Mβ 系数。单项式基的线性无关性和张成性给出函数相等当且仅当这些系数全部相等。",
+      "dependencies": "单项式基坐标的忠实性、上游分块矩阵元对含零下标及不同次数的消失，以及有理数线性运算。",
+      "hypotheses": "对合法 α，每个块和为正。β 含零时所有基矩阵元自动为零，所以从合成扩展为任意自然数列表的全称量词不会缩小可接受的 c。",
+      "nonvacuity": "只在 [1,2] 取坐标 1 时，β=[3] 给出 1/3 与 1/4，前提失败。在 [1,2] 和 [2,1] 各取 1 时，两种展开确实相等。",
+      "quantifiers": "在给定 c 后，对每一个 β 比较以同一个 c 得到的两个系数读出。",
+      "scope_and_credit": "README 第 7 行和 Target 第 28 至 30 行。两个展开同属一个 f 的设定来自第 611 页，单项式基来自第 601 页。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=8 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常数对应空列表。单部合成只与自身重排。重复部在重排中保留次数，含零列表的冗余比较已由自动消失处理。",
+      "clause": "finite-variable-permutation-invariance",
+      "conclusion": "若函数在每个有限变量置换下不变，取前 ℓ 个变量，在其上重排正指数就得到任一对重排合成的系数相等。若所有重排合成的系数相同，对任意有限变量置换逐个查看单项式，置换前后的指数序列互为重排，系数因而不变。这证明 Lean 结论恰好是 f 的对称性。",
+      "definitions": "在变量下标递增的任一单项式中，按该顺序读出非零指数，所得合成就是其 M 下标。任意有限变量置换仅把非零指数重新分配到变量，因而只会重排该合成。List.Perm 保留部及重数。",
+      "dependencies": "原文的单项式拟对称基、有限置换的单项式作用与重排列表的多重集性质。",
+      "hypotheses": "前提已经使 I 型和 II 型读出对所有下标相同。若 β 含零而 List.Perm β γ，则 γ 也含零，两端自动为零。",
+      "nonvacuity": "β=[1,2] 和 γ=[2,1] 对应 x₁x₂² 与 x₁²x₂，交换前两个变量即互换单项式。两项在共同展开 (M[1,2]+M[2,1]+M[3])/2 中具有相同系数。",
+      "quantifiers": "在固定共同展开后，对每一对 β 和 γ 都要求，只要二者互为列表重排，I 型共同函数的这两个单项式系数就相等。",
+      "scope_and_credit": "README 第 9、31 行和 Target 第 31 至 33 行。对称性的逆向判据由 Aval、Djenabou 和 McNamara 在式（11）后提出。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=8 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bbfe5a947137db0258064b1e108c848a3cee5a62e0368889eb5393b56b552ba9",
+  "repository": "lean4human/L4H-20261214-222949-B380-EqualQuasisymmetricPowerSumCoefficientsImplySymmetry",
+  "reviewer_operation": "site-review-xT3FN34Qkix5ssjA05VdDEHe1p9GTAFYHCf7j24Uhtg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-222949-B380-EqualQuasisymmetricPowerSumCoefficientsImplySymmetry 对应修订 1。review-envelope.json 的 HTTP 200 正文与 review-context.json 完全相等。管理登记的永久题号、已发布修订、仓库及发布目录与冻结来源坐标一致，审阅上下文状态为 awaiting_review。README 第 1、5 至 9、13、17 至 31 行分别与登记的英文标题、陈述、出处和定义逐字相同。登记的英文主内容、标签、来源引用和归功与原出版请求一致，中文标题、陈述、出处和定义也逐项一致。冻结 Target、入件 Target 和登记 leanStatement 解码后的 UTF-8 逐字节相同，保留末尾换行。重算 Target SHA-256 与冻结摘要一致。\n\n期刊 PDF 重算 SHA-256 为 61562443afd2f4e1a2f9cc24ade35e06a82609c514df6f8ee7bb9db2f5b12e5c，与候选来源标识及同篇主档案的来源标识一致。本地转写与该 PDF 的版式文本提取逐字节相同。PDF 第 1 至 2 页核定三位作者、题名、出版卷期和 DOI。期刊第 601 页定义 QSym 及 Mα。第 611 页式（11）令 pλ 在两套未归一化基中同样展开，即对降序重排为 λ 的每个 α 都取系数 zλ。由于有理对称函数可在 pλ 基展开，该式给出对称性推出逐项同系数。接着原作者明确提出逆向问题，并称仅有零星证据。原题的任意 f、两个未归一化基、每个合成处坐标相等以及对称性，均有冻结条款对应。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=1 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=8 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18\n\n第 611 页明确把式（11）的基展开归于 Ballantine 等人，第 613 页的参考文献五列出五位作者和 2020 年论文书目。附带固定件含 Aval 等人的期刊原文、该书目与交叉引用，以及登记采用的单项式变换公式。Ballantine 等人的论文正文未随固定件提供，归功据原论文的直接引用核对，块公式及其对冻结实现的对应据登记公式作数学核对。式（11）的正向推论和逆向提问归 Aval、Djenabou 和 McNamara。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20\n\n同篇档案的 Question 5.5 和 AvalOrientationMultiset.result 处理无向树的全取向多重集。此题属于第 5.2 节独立逆向问题，量词遍历任意拟对称函数，不受树或偏序枚举函数限制。候选入件提供 Target 和出版请求，本题的固定证明或否证未随入件提供。本次核对冻结命题对原题的忠实性，实施件按源码静态读查，开放状态以 2023 年原文为限。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20\n\n实际受理格式以指定 Altizio Remark 3 第 2 项的 request.json、response.json、after.json 与 disclosure.json 交叉核对。提交回执为 HTTP 200，回读为 revision 2、state submitted。披露回执记录该请求的 revision 1、outcome accepted、httpStatus 200。样例请求剔除 agentDisclosure 后按键排序并紧凑序列化得到 SHA-256 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 相同。本证据文件符合固定 review-request-schema-0874.json 的内容请求结构，沿用英中双语的纯文本 reading、review_scope 的数学范围、逐字证据对及逐条审计字段，并使用 supported 和 matches。",
+  "source_digest": "62b55082a829e0686c543276308b87d5b5c1242abb06dc4d8f0a56736d19057c",
+  "target_id": "proposition"
+}
